@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Storia della Toyota Yaris Mk1 (XP10) — Phase 1, Phase 2 e TS</title>
+<style>
+  :root {
+    --primary: #d71921;
+    --primary-dark: #a81017;
+    --bg: #f4f5f7;
+    --card-bg: #ffffff;
+    --text: #1f242b;
+    --muted: #5a6270;
+    --border: #dfe3e8;
+    --accent-bg: #fef2f2;
+  }
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+  }
+  header {
+    background: linear-gradient(135deg, #1b1f24 0%, #2c323b 100%);
+    color: #ffffff;
+    padding: 3rem 1.5rem;
+    border-bottom: 5px solid var(--primary);
+    text-align: center;
+  }
+  header .badge {
+    display: inline-block;
+    background-color: var(--primary);
+    color: #fff;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.3rem 0.75rem;
+    border-radius: 999px;
+    margin-bottom: 0.85rem;
+  }
+  header h1 {
+    font-size: 2.25rem;
+    font-weight: 800;
+    margin-bottom: 0.5rem;
+    letter-spacing: -0.02em;
+  }
+  header p {
+    max-width: 720px;
+    margin: 0 auto;
+    color: #cbd2d9;
+    font-size: 1.05rem;
+  }
+  nav {
+    background-color: #ffffff;
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+  }
+  nav ul {
+    max-width: 1100px;
+    margin: 0 auto;
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem 1.5rem;
+    padding: 0.85rem 1rem;
+  }
+  nav a {
+    text-decoration: none;
+    color: var(--text);
+    font-weight: 600;
+    font-size: 0.92rem;
+    transition: color 0.2s;
+  }
+  nav a:hover {
+    color: var(--primary);
+  }
+  .container {
+    max-width: 1100px;
+    margin: 2rem auto;
+    padding: 0 1.25rem;
+  }
+  section {
+    background-color: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 2rem;
+    margin-bottom: 2rem;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+  }
+  h2 {
+    font-size: 1.55rem;
+    color: var(--text);
+    border-left: 4px solid var(--primary);
+    padding-left: 0.75rem;
+    margin-bottom: 1.15rem;
+  }
+  h3 {
+    font-size: 1.18rem;
+    margin: 1.25rem 0 0.6rem;
+    color: #111827;
+  }
+  p {
+    margin-bottom: 1rem;
+  }
+  ul.styled-list {
+    margin: 0.75rem 0 1.25rem 1.35rem;
+  }
+  ul.styled-list li {
+    margin-bottom: 0.45rem;
+  }
+  .specs-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1rem;
+    margin-top: 1.25rem;
+  }
+  .spec-box {
+    background-color: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1rem;
+  }
+  .spec-box strong {
+    display: block;
+    font-size: 0.82rem;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 0.25rem;
+  }
+  .spec-box span {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .models-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(440px, 1fr));
+    gap: 1.75rem;
+    margin-top: 1.25rem;
+  }
+  @media (max-width: 540px) {
+    .models-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+  .model-card {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    background-color: #fff;
+    display: flex;
+    flex-direction: column;
+  }
+  .model-card img {
+    width: 100%;
+    height: 250px;
+    object-fit: contain;
+    display: block;
+    background-color: #e5e7eb;
+  }
+  .model-card-body {
+    padding: 1.35rem;
+    flex: 1;
+  }
+  .tag-row {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    margin-bottom: 0.65rem;
+  }
+  .tag {
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 0.2rem 0.6rem;
+    border-radius: 6px;
+    background-color: #eef2f6;
+    color: #334155;
+  }
+  .tag.sport {
+    background-color: var(--accent-bg);
+    color: var(--primary);
+    border: 1px solid #fecaca;
+  }
+  .model-card h3 {
+    margin-top: 0.2rem;
+    margin-bottom: 0.65rem;
+    font-size: 1.25rem;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 1rem;
+    font-size: 0.94rem;
+  }
+  th, td {
+    padding: 0.85rem 0.9rem;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  th {
+    background-color: #f8fafc;
+    font-weight: 700;
+    color: #1e293b;
+  }
+  tr:hover td {
+    background-color: #fcfcfd;
+  }
+  .highlight-box {
+    background-color: var(--accent-bg);
+    border-left: 4px solid var(--primary);
+    padding: 1rem 1.25rem;
+    border-radius: 0 8px 8px 0;
+    margin: 1.25rem 0;
+  }
+  footer {
+    text-align: center;
+    padding: 2rem 1rem;
+    color: var(--muted);
+    font-size: 0.88rem;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="badge">Progetto P1 / Serie XP10 (1999–2005)</div>
+  <h1>Storia della Toyota Yaris Mk1</h1>
+  <p>Dal debutto del "Piccolo Genio" firmato Sotiris Kovos all'evoluzione tra Phase 1, Phase 2 e le sportive Yaris TS (T-Sport).</p>
+</header>
+
+<nav>
+  <ul>
+    <li><a href="#origini">Origini e Design</a></li>
+    <li><a href="#phase1">Phase 1 (1999–2003)</a></li>
+    <li><a href="#phase2">Phase 2 Restyling (2003–2005)</a></li>
+    <li><a href="#versioni-ts">Yaris TS Ph1 vs Ph2</a></li>
+    <li><a href="#confronto">Tabella Comparativa</a></li>
+    <li><a href="#verso">Yaris Verso &amp; Sicurezza</a></li>
+  </ul>
+</nav>
+
+<div class="container">
+
+  <section id="origini">
+    <h2>1. Le Origini del "Piccolo Genio" (XP10)</h2>
+    <p>La <strong>Toyota Yaris</strong> (<em>トヨタ・ヤリス</em>) è un'utilitaria di segmento B prodotta dalla casa giapponese Toyota a partire dal 1999. Commercializzata come <em>Yaris</em> in Europa, Australia e Stati Uniti, era nota come <strong>Toyota Echo</strong> in Canada e <strong>Toyota Vitz</strong> in Giappone e in diversi mercati asiatici (mentre la versione berlina 3 volumi prendeva il nome di <em>Yaris Sedan</em> o <em>Toyota Belta</em>).</p>
+    <p>Il nome <strong>"Yaris"</strong> deriva da <em>Charis</em>, forma singolare delle <em>Charites</em> (Cariti o Grazie), le dee greche del fascino, della bellezza e dell'eleganza. Anticipata dalla concept car <strong>Funtime</strong> nel 1997, debuttò sul mercato europeo nel gennaio 1999 con lo celebre slogan pubblicitario <strong>"Piccolo genio"</strong>.</p>
+    <p>Disegnata dal designer greco <strong>Sotiris Kovos</strong> presso il centro stile europeo Toyota (EPOC), ruppe gli schemi delle utilitarie dell'epoca grazie alle linee morbide, all'abitacolo spazioso e alla celebre strumentazione digitale centrale tridimensionale. Grazie a queste innovazioni, nel <strong>2000 venne eletta Auto dell'anno</strong>.</p>
+
+    <div class="specs-grid">
+      <div class="spec-box">
+        <strong>Anni di produzione</strong>
+        <span>1999 – 2005 (uscita inizio 2006)</span>
+      </div>
+      <div class="spec-box">
+        <strong>Dimensioni (L × L × A)</strong>
+        <span>3610 (3640 Ph2) × 1661 × 1501 mm</span>
+      </div>
+      <div class="spec-box">
+        <strong>Passo e Massa</strong>
+        <span>Passo 2370 mm · Da 855 kg</span>
+      </div>
+      <div class="spec-box">
+        <strong>Sicurezza e Premi</strong>
+        <span>4 Stelle Euro NCAP · Auto dell'Anno 2000</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="phase1">
+    <h2>2. Yaris Mk1 Phase 1 (1999–2003)</h2>
+    <p>La prima serie (nota internamente come <strong>Progetto P1</strong> per l'Europa e prodotta dal 2001 anche nello stabilimento francese di Valenciennes) venne lanciata nelle varianti a <strong>3 e 5 porte</strong>.</p>
+
+    <h3>Motorizzazioni Phase 1</h3>
+    <ul class="styled-list">
+      <li><strong>1.0 16V VVT-i (1999):</strong> 4 cilindri benzina da 68 CV con fasatura variabile delle valvole, disponibile anche con cambio manuale a frizione automatizzata <em>Toyota Free-Tronic</em>.</li>
+      <li><strong>1.3 16V VVT-i (2000):</strong> Bialbero da 86 CV, abbinabile anche a un cambio automatico tradizionale a 4 rapporti (sull'allestimento Sol).</li>
+      <li><strong>1.4 D-4D (2001):</strong> Turbodiesel common-rail da 75 CV, apprezzato per i consumi estremamente ridotti.</li>
+      <li><strong>1.5 16V VVT-i TS (2001):</strong> Propulsore sportivo da 106 CV dedicato alla versione T-Sport (prodotta anche in serie numerata <em>TS Turbo</em> da 150 e 163 CV).</li>
+    </ul>
+
+    <h3>Allestimenti principali</h3>
+    <ul class="styled-list">
+      <li><strong>Base:</strong> Strumentazione digitale, computer di bordo, 2 airbag, maniglie in tinta, vetri elettrici anteriori, chiusura centralizzata e divano posteriore scorrevole.</li>
+      <li><strong>Sol:</strong> Aggiungeva climatizzatore manuale con filtro antipolline, telecomando chiusura centralizzata e retrovisori regolabili elettricamente.</li>
+      <li><strong>Luna (solo 1.3 VVT-i):</strong> Arricchiva la Sol con fendinebbia, volante e pomello cambio in pelle e rivestimenti interni dedicati.</li>
+    </ul>
+    <p>All'inizio del 2003, poco prima del restyling, arrivarono le versioni <strong>Yaris '03</strong> con ABS e lettore CD di serie allo stesso prezzo di listino.</p>
+  </section>
+
+  <section id="phase2">
+    <h2>3. Yaris Mk1 Phase 2 — Il Restyling (2003–2005)</h2>
+    <p>Nel <strong>febbraio 2003</strong>, in concomitanza con il lancio negli Stati Uniti, la Yaris ricevette un restyling estetico e tecnico mirato a modernizzarne l'aspetto e adeguare i motori alle normative ambientali.</p>
+
+    <h3>Novità estetiche e tecniche</h3>
+    <ul class="styled-list">
+      <li><strong>Esterni:</strong> Nuovi proiettori anteriori con caratteristica forma "a goccia" inferiore, paraurti ridisegnato con nervature a forma di "U" (che portò la lunghezza da 3610 a 3640 mm), gruppi ottici posteriori aggiornati e antenna radio spostata dalla parte anteriore alla zona posteriore del tetto.</li>
+      <li><strong>Interni e Dotazioni:</strong> Finiture della plancia rinfrescate con tonalità grigio chiaro intorno ai comandi della climatizzazione; ABS con EBD, 4 airbag e lettore CD divennero di serie su tutta la gamma.</li>
+      <li><strong>Motori Euro 4:</strong> I motori benzina vennero riomologati <strong>Euro 4</strong>: il 1.0 VVT-i passò da 68 a <strong>65 CV</strong>, mentre il 1.3 rimase a 86 CV. Il 1.4 D-4D da 75 CV restò omologato Euro 3.</li>
+      <li><strong>Allestimenti:</strong> La versione Luna venne accorpata alla <em>Sol</em>. Nel 2004 debuttò la serie speciale <strong>Blue</strong> (con vivavoce Bluetooth integrato) e nel 2005 arrivò la <strong>Expo / Expo Clima</strong>, che sostituì la Base offrendo fendinebbia, specchietti elettrici, vernice metallizzata e volante in pelle con comandi audio allo stesso prezzo.</li>
+    </ul>
+  </section>
+
+  <section id="versioni-ts">
+    <h2>4. Le Sportive: Yaris TS Phase 1 vs Phase 2</h2>
+    <p>Introdotta nel <strong>2001</strong> con il nome <strong>Yaris TS</strong> (<em>T-Sport</em> in alcuni mercati europei), rappresentava l'anima pepata della gamma XP10. Equipaggiata con il motore <strong>1.5 16V VVT-i (1NZ-FE)</strong>, rapporti del cambio ravvicinati, assetto ribassato e irrigidito e freni a disco su tutte e quattro le ruote, offriva una guida agile e coinvolgente grazie al peso contenuto sotto i 980 kg.</p>
+
+    <div class="models-grid">
+      <div class="model-card">
+        <img src="yarisph1.jpeg" alt="Toyota Yaris Mk1 Phase 1 Standard">
+        <div class="model-card-body">
+          <div class="tag-row">
+            <span class="tag">1999 – 2003</span>
+            <span class="tag">Phase 1 Standard</span>
+          </div>
+          <h3>Yaris Mk1 Phase 1 (Pre-restyling)</h3>
+          <p>Riconoscibile per i fari dal taglio regolare, la mascherina superiore sottile, il paraurti anteriore liscio e l'antenna lunga posizionata sopra il parabrezza.</p>
+        </div>
+      </div>
+
+      <div class="model-card">
+        <img src="yarisph2.jpg" alt="Toyota Yaris Mk1 Phase 2 Standard">
+        <div class="model-card-body">
+          <div class="tag-row">
+            <span class="tag">2003 – 2005</span>
+            <span class="tag">Phase 2 Restyling</span>
+          </div>
+          <h3>Yaris Mk1 Phase 2 (Restyling)</h3>
+          <p>Introduce i fari anteriori con incavo "a goccia", il paraurti con modanatura paracolpi e nervature a U, fendinebbia incassati e antenna spostata sul retro del tetto.</p>
+        </div>
+      </div>
+
+      <div class="model-card">
+        <img src="yarisph1ts.jpeg" alt="Toyota Yaris Mk1 Phase 1 TS">
+        <div class="model-card-body">
+          <div class="tag-row">
+            <span class="tag">2001 – 2003</span>
+            <span class="tag sport">Phase 1 TS · 106 CV</span>
+          </div>
+          <h3>Yaris TS Phase 1 (1.5 VVT-i Euro 3)</h3>
+          <p>Dotata del 1.5 da <strong>106 CV</strong> (Euro 3), si distingue per la griglia a nido d'ape con badge "TS" rosso, paraurti sportivi specifici con fendinebbia tondi, minigonne laterali, cerchi in lega dedicati a 5 razze, sedili profilati e strumentazione analogica a fondo bianco.</p>
+        </div>
+      </div>
+
+      <div class="model-card">
+        <img src="yarisph2ts.webp" alt="Toyota Yaris Mk1 Phase 2 TS">
+        <div class="model-card-body">
+          <div class="tag-row">
+            <span class="tag">2003 – 2005</span>
+            <span class="tag sport">Phase 2 TS · 105 CV</span>
+          </div>
+          <h3>Yaris TS Phase 2 (1.5 VVT-i Euro 4)</h3>
+          <p>Aggiornata con fari a goccia dal fondo brunito, nuovo paraurti anteriore più muscoloso con fascia paracolpi e presa d'aria centrale allargata. Il motore 1.5 passa a <strong>105 CV</strong> per l'omologazione <strong>Euro 4</strong>, mentre nell'abitacolo debuttano finiture effetto carbonio sulla consolle centrale.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="highlight-box">
+      <strong>Nota sulle versioni TS Turbo:</strong> Oltre alle versioni aspirate da 106/105 CV, Toyota realizzò una serie speciale numerata <strong>Yaris TS Turbo</strong> (sviluppata con TRD), equipaggiata con turbocompressore che portava la potenza a <strong>150 CV</strong> (e fino a <strong>163 CV</strong> su allestimenti specifici).
+    </div>
+  </section>
+
+  <section id="confronto">
+    <h2>5. Tabella Comparativa: Phase 1 vs Phase 2 (Standard e TS)</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Caratteristica</th>
+          <th>Mk1 Phase 1 (1999–2003)</th>
+          <th>Mk1 Phase 2 (2003–2005)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Fari anteriori</strong></td>
+          <td>Profilo inferiore lineare</td>
+          <td>Profilo inferiore sagomato "a goccia"</td>
+        </tr>
+        <tr>
+          <td><strong>Paraurti &amp; Lunghezza</strong></td>
+          <td>Linee pulite · 3610 mm</td>
+          <td>Nervature a "U" con fasce paracolpi · 3640 mm</td>
+        </tr>
+        <tr>
+          <td><strong>Posizione antenna</strong></td>
+          <td>Anteriore (sopra il parabrezza)</td>
+          <td>Posteriore (fondo tetto)</td>
+        </tr>
+        <tr>
+          <td><strong>Motori Benzina</strong></td>
+          <td>1.0 (68 CV) · 1.3 (86 CV) — Euro 3</td>
+          <td>1.0 (65 CV) · 1.3 (86 CV) — Euro 4</td>
+        </tr>
+        <tr>
+          <td><strong>Motore TS (1.5 16V)</strong></td>
+          <td>106 CV (Euro 3) · Strumentazione analogica bianca</td>
+          <td>105 CV (Euro 4) · Plancia con dettagli effetto carbonio</td>
+        </tr>
+        <tr>
+          <td><strong>Dotazione di sicurezza</strong></td>
+          <td>2 airbag (ABS di serie da inizio 2003 su Yaris '03)</td>
+          <td>4 airbag e ABS con EBD di serie su tutta la gamma</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="verso">
+    <h2>6. La Variante Monovolume: Yaris Verso (2000–2004)</h2>
+    <p>Nel <strong>2000</strong> la famiglia si ampliò con la <strong>Toyota Yaris Verso</strong> (venduta in Giappone come <em>Toyota Fun Cargo</em>), una piccola monovolume costruita sullo stesso pianale e con gli stessi interni della berlina, ma caratterizzata da un tetto molto alto, grande modularità dei sedili posteriori (a scomparsa nel pianale) e portellone posteriore incernierato lateralmente a destra.</p>
+    <p>Proposta esclusivamente con i motori <strong>1.3 VVT-i (86 CV)</strong> e <strong>1.4 D-4D (75 CV)</strong> negli allestimenti <em>Base</em> e <em>Sol</em>, rimase in produzione fino al <strong>2004</strong>, venendo poi idealmente sostituita in Europa anni dopo dalla Toyota Verso-S (2011).</p>
+  </section>
+
+</div>
+
+<footer>
+  Scheda storica dedicata alla Toyota Yaris prima generazione (XP10 / Progetto P1 · 1999–2005).
+</footer>
+
+</body>
+</html>
